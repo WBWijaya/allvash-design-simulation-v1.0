@@ -1,0 +1,34 @@
+:root {
+  /* Official Allvash Brand Palette (Slide #4) */
+  --color-carbon: #141414;
+  --color-pure-black: #000000;
+  --color-slate: #6E6E6E;
+  --color-silver: #A6A6A6;
+  --color-silicon: #D9D9D7;
+  --color-cleanroom: #F4F4F2;
+  --color-surface-white: #FFFFFF;
+  --color-surface-subtle: #E9E9E6;
+  --color-carbon-border: #2A2A2A;
+  --color-carbon-card: #1C1C1C;
+
+  /* Semantic Telemetry Accents (Status dots & badges only) */
+  --status-active: #16A34A;
+  --status-warn: #D97706;
+  --status-critical: #DC2626;
+
+  /* Typography */
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Red Square Method Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+}
