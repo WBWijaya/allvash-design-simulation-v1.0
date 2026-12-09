@@ -1,4 +1,4 @@
-# Allvash — Design Simulation Architecture
+# Allvash - Design Simulation Architecture
 
 ![React](https://img.shields.io/badge/React-18.3.1-141414?style=flat-square&logo=react&logoColor=F4F4F2)
 ![Vite](https://img.shields.io/badge/Vite-6.0.7-141414?style=flat-square&logo=vite&logoColor=F4F4F2)
@@ -58,12 +58,12 @@ This repository uses a **multi-page Vite build** (`vite.config.js`) so the full 
 
 The `Allvash 3D Silicon Chip Lab` models a 5-tier **Flip-Chip BGA (`AV-3N`, 3nm GAA)** semiconductor package (`src/data/chipSimulatorData.js` & `src/components/three/Microchip3DScene.jsx`). For full implementation details, see [`simulations/3d-chip-lab/README.md`](simulations/3d-chip-lab/README.md).
 
-### 5-Tier Physical Package Stack (`L1–L5`)
+### 5-Tier Physical Package Stack (`L1-L5`)
 
 | Tier | Layer Name | Thickness / Pitch | Material & Hardware Implementation | Key Specifications |
 | :--- | :--- | :--- | :--- | :--- |
 | **L1** | **Nickel-Plated Copper IHS & Indium TIM** | `1.35 mm` | Stepped brushed-nickel copper lid with Indium TIM pad and procedural laser-etched telemetry (`ALLVASH · AV-3N · 3NM GAA`) | `398 W/m·K` conductivity · `0.11 °C/W` TIM · `±6 µm` coplanarity |
-| **L2** | **Monolithic 3nm GAA Silicon Die (FEOL)** | `0.72 mm` | Monocrystalline silicon with procedural EUV die-shot lithography, thin-film iridescence, and 5 clickable die domains (`BLK-01`–`BLK-05`) | `3nm GAA` · `82.4B` transistors · `412 mm²` die area |
+| **L2** | **Monolithic 3nm GAA Silicon Die (FEOL)** | `0.72 mm` | Monocrystalline silicon with procedural EUV die-shot lithography, thin-film iridescence, and 5 clickable die domains (`BLK-01`-`BLK-05`) | `3nm GAA` · `82.4B` transistors · `412 mm²` die area |
 | **L3** | **Copper Interconnect & RDL Stack (BEOL)** | `14 Metal Tiers` | 14-tier dual-damascene copper Manhattan rails, vertical micro-vias, and 18 animated 3D signal pulses along 6 routing paths | `2.40 TB/s` fabric BW · `< 3.8 ps` clock skew |
 | **L4** | **Flip-Chip C4 Solder Micro-Bumps** | `45 µm` pitch | Instanced 3D micro-bump array (`324` rendered `18×18` micro-bumps representing a `14,400`-bump array) + capillary epoxy underfill collar | `14,400 bumps` · `< 14 pH` inductance |
 | **L5** | **ABF Organic Substrate, MLCC Array & BGA** | `1.10 mm` | 12-layer ABF PCB with copper fan-out traces, gold pads, fiducials, `44×` 3D SMD MLCC decoupling capacitors, and `256` (`16×16`) bottom BGA solder balls | `12-Layer ABF` · `44× SMD MLCC` · `BGA-1936` |
@@ -72,8 +72,8 @@ The `Allvash 3D Silicon Chip Lab` models a 5-tier **Flip-Chip BGA (`AV-3N`, 3nm 
 
 - **4 Simulation Modes:** `Package Architecture`, `Signal Interconnect`, `Thermal Dissipation`, and `Die Floorplan` (inspecting **Compute Array**, **Neural Engine Matrix**, **L3 Shared SRAM Banks**, **SerDes I/O & Memory PHY**, and **Power Gate & Telemetry**).
 - **4 Camera Presets:** `Isometric`, `Top Die Shot`, `Cross-Section`, and `Macro Substrate` (plus `OrbitControls`).
-- **Exploded Stack Separation:** Continuous `0%–100%` slider with `Assembled` (`0%`) and `Exploded` (`100%`) quick toggles.
-- **Workload & Thermal Flux:** Continuous `25%–98%` slider with `Idle 25%`, `Nominal 65%`, and `Peak 98%` presets computing live **Junction Temp (`°C`)**, **Core Clock (`GHz`)**, **Package Power (`W`)**, **Fabric BW (`TB/s`)**, and **Thermal Headroom** below `Tj max` (`95.0°C`).
+- **Exploded Stack Separation:** Continuous `0%-100%` slider with `Assembled` (`0%`) and `Exploded` (`100%`) quick toggles.
+- **Workload & Thermal Flux:** Continuous `25%-98%` slider with `Idle 25%`, `Nominal 65%`, and `Peak 98%` presets computing live **Junction Temp (`°C`)**, **Core Clock (`GHz`)**, **Package Power (`W`)**, **Fabric BW (`TB/s`)**, and **Thermal Headroom** below `Tj max` (`95.0°C`).
 
 ---
 
@@ -104,7 +104,7 @@ allvash-web/
 │       └── logo-anatomy.png
 ├── public/
 │   └── assets/
-│       ├── archive/                         # 11 curated editorial showcase boards (#01–#22)
+│       ├── archive/                         # 11 curated editorial showcase boards (#01-#22)
 │       │   ├── 01-antistatic-foil-packaging.jpeg
 │       │   ├── 02-wordmark-grid-allv.jpeg
 │       │   ├── 03-wordmark-grid-ash.jpeg
@@ -137,7 +137,7 @@ allvash-web/
 │   │       └── WebGLErrorBoundary.jsx       # Resilient WebGL fallback boundary
 │   ├── data/
 │   │   ├── brandData.js                     # Brand identity, anatomy parts & 11 showcase boards
-│   │   └── chipSimulatorData.js             # L1–L5 stack, die blocks, modes, presets & telemetry
+│   │   └── chipSimulatorData.js             # L1-L5 stack, die blocks, modes, presets & telemetry
 │   ├── hooks/
 │   │   └── useSmoothScroll.js               # Lenis + GSAP ScrollTrigger integration
 │   ├── pages/
