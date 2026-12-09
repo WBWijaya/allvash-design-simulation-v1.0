@@ -12,6 +12,17 @@ Editorial semiconductor brand showcase and interactive 3D Flip-Chip BGA silicon 
 
 ---
 
+## Dual Access Architecture (Integrated Site + Standalone 3D Simulation)
+
+This repository uses a **multi-page Vite build** (`vite.config.js`) so the full brand showcase remains unified while the 3D simulator also has a direct standalone entry and dedicated technical documentation:
+
+| Access Path | Entry File | What It Serves | Documentation |
+| :--- | :--- | :--- | :--- |
+| **Full Website** (`/`) | `index.html` → `src/main.jsx` | Unified Brand Showcase (`HeroSection`, `LogoAnatomy`, `BrandArchiveGallery`) + integrated `3D Chip Lab` navigation | This README |
+| **Standalone 3D Simulation** (`/simulation.html`) | `simulation.html` → `src/simulation-main.jsx` | Direct standalone launch of the **Allvash 3D Silicon Chip Lab** with minimal back-link to `/` | [`simulations/3d-chip-lab/README.md`](simulations/3d-chip-lab/README.md) |
+
+---
+
 ## Visual Preview
 
 ### Editorial Hero & Scroll Choreography
@@ -38,14 +49,14 @@ Editorial semiconductor brand showcase and interactive 3D Flip-Chip BGA silicon 
   - Dual-direction horizontal scroll drift strips paired with a locked 12-column asymmetric bento grid (`7+5`, `4+4+4`, `5+7`, `6+6`, `6+6`) featuring scroll zoom and vertical counter-parallax.
   - Full-screen Cleanroom Lightbox with thumbnail navigation and keyboard support (`ArrowLeft`, `ArrowRight`, `Escape`).
 - **Dedicated 3D Silicon Chip Lab (`ChipSimulatorPage` & `Microchip3DScene`)**
+  - Accessible both inside the main site and standalone at `/simulation.html` ([technical guide](simulations/3d-chip-lab/README.md)).
   - Physically based WebGL rendering using `PMREMGenerator` + `RoomEnvironment` studio reflections, `WebGLErrorBoundary` fallback handling, and four procedural `1024×1024` `CanvasTexture` generators for substrate, EUV die lithography, BEOL copper routing, and laser-etched IHS markings.
-  - Real-time technical handbook pairing an interactive 3D viewport with live telemetry, layer inspection (`L1–L5`), and die floorplan diagnostics.
 
 ---
 
 ## 3D Silicon Chip Lab Architecture
 
-The `Allvash 3D Silicon Chip Lab` models a 5-tier **Flip-Chip BGA (`AV-3N`, 3nm GAA)** semiconductor package (`src/data/chipSimulatorData.js` & `src/components/three/Microchip3DScene.jsx`).
+The `Allvash 3D Silicon Chip Lab` models a 5-tier **Flip-Chip BGA (`AV-3N`, 3nm GAA)** semiconductor package (`src/data/chipSimulatorData.js` & `src/components/three/Microchip3DScene.jsx`). For full implementation details, see [`simulations/3d-chip-lab/README.md`](simulations/3d-chip-lab/README.md).
 
 ### 5-Tier Physical Package Stack (`L1–L5`)
 
@@ -59,12 +70,8 @@ The `Allvash 3D Silicon Chip Lab` models a 5-tier **Flip-Chip BGA (`AV-3N`, 3nm 
 
 ### Interactive Controls & Telemetry
 
-- **4 Simulation Modes:**
-  - `Package Architecture` — Inspect mechanical, electrical, and thermal stack interlocking.
-  - `Signal Interconnect` — Animates 18 coherent BEOL copper data pulses scaling with compute load.
-  - `Thermal Dissipation` — Models live die hotspot gradients while making the IHS semi-transparent to expose silicon junction heat.
-  - `Die Floorplan` — Shifts to an overhead die view and opens the IHS to inspect **Compute Array (`BLK-01`)**, **Neural Engine Matrix (`BLK-02`)**, **L3 Shared SRAM Banks (`BLK-03`)**, **SerDes I/O & Memory PHY (`BLK-04`)**, and **Power Gate & Telemetry (`BLK-05`)**.
-- **4 Camera Presets:** `Isometric`, `Top Die Shot`, `Cross-Section`, and `Macro Substrate` (plus smooth `OrbitControls`).
+- **4 Simulation Modes:** `Package Architecture`, `Signal Interconnect`, `Thermal Dissipation`, and `Die Floorplan` (inspecting **Compute Array**, **Neural Engine Matrix**, **L3 Shared SRAM Banks**, **SerDes I/O & Memory PHY**, and **Power Gate & Telemetry**).
+- **4 Camera Presets:** `Isometric`, `Top Die Shot`, `Cross-Section`, and `Macro Substrate` (plus `OrbitControls`).
 - **Exploded Stack Separation:** Continuous `0%–100%` slider with `Assembled` (`0%`) and `Exploded` (`100%`) quick toggles.
 - **Workload & Thermal Flux:** Continuous `25%–98%` slider with `Idle 25%`, `Nominal 65%`, and `Peak 98%` presets computing live **Junction Temp (`°C`)**, **Core Clock (`GHz`)**, **Package Power (`W`)**, **Fabric BW (`TB/s`)**, and **Thermal Headroom** below `Tj max` (`95.0°C`).
 
@@ -76,8 +83,8 @@ Exact dependency versions from `package.json`:
 
 | Category | Package | Version | Role |
 | :--- | :--- | :--- | :--- |
-| **UI Framework** | `react` / `react-dom` | `^18.3.1` | Component architecture and SPA state/routing |
-| **Build Tool** | `vite` / `@vitejs/plugin-react` | `^6.0.7` / `^4.3.4` | Fast dev server and production bundling |
+| **UI Framework** | `react` / `react-dom` | `^18.3.1` | Component architecture and SPA/multi-entry rendering |
+| **Build Tool** | `vite` / `@vitejs/plugin-react` | `^6.0.7` / `^4.3.4` | Multi-page bundling (`index.html` + `simulation.html`) |
 | **Styling** | `tailwindcss` / `postcss` / `autoprefixer` | `^3.4.17` / `^8.4.49` / `^10.4.20` | Utility styling and custom studio tokens (`Poppins`, `Inter`, `JetBrains Mono`) |
 | **3D Engine** | `three` | `^0.170.0` | WebGL rendering, `PMREMGenerator`, `RoomEnvironment`, procedural `CanvasTexture` |
 | **React 3D** | `@react-three/fiber` / `@react-three/drei` | `^8.18.0` / `^9.122.0` | Declarative 3D scene graph and `OrbitControls` |
@@ -112,6 +119,9 @@ allvash-web/
 │       └── brand/
 │           ├── allvash-logo-solid.png
 │           └── allvash-logo-transparent.png
+├── simulations/
+│   └── 3d-chip-lab/
+│       └── README.md                        # Standalone 3D Chip Lab technical architecture docs
 ├── src/
 │   ├── components/
 │   │   ├── brand/
@@ -136,14 +146,16 @@ allvash-web/
 │   ├── styles/
 │   │   ├── index.css                        # Tailwind base, typography & slider styling
 │   │   └── tokens.css                       # Cleanroom & Carbon design system variables
-│   ├── App.jsx                              # Page/section state & navigation controller
-│   └── main.jsx                             # React application entry point
+│   ├── App.jsx                              # Full-site page/section state controller
+│   ├── main.jsx                             # Full-site entry point (index.html)
+│   └── simulation-main.jsx                  # Standalone 3D simulation entry point (simulation.html)
 ├── .gitignore
-├── index.html
+├── index.html                               # Main entry (Full Brand Site + 3D Lab)
+├── simulation.html                          # Standalone 3D Silicon Chip Lab entry
 ├── package.json
 ├── postcss.config.js
 ├── tailwind.config.js
-└── vite.config.js
+└── vite.config.js                           # Multi-page Rollup input configuration
 ```
 
 ---
@@ -168,17 +180,22 @@ allvash-web/
    npm install
    ```
 
-3. **Start the development server** (runs on `http://localhost:5173`):
+3. **Run the full website** (`http://localhost:5173/`):
    ```bash
    npm run dev
    ```
 
-4. **Build for production:**
+4. **Run the standalone 3D simulation directly** (`http://localhost:5173/simulation.html`):
+   ```bash
+   npm run dev:simulation
+   ```
+
+5. **Build both entries (`dist/index.html` and `dist/simulation.html`) for production:**
    ```bash
    npm run build
    ```
 
-5. **Preview the production bundle locally** (runs on `http://localhost:4173`):
+6. **Preview the production build locally** (`/` and `/simulation.html` on port `4173`):
    ```bash
    npm run preview
    ```
